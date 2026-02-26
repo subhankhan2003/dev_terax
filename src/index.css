@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-950 text-white;
+  }
+}
+
+@layer utilities {
+  .animate-fade-in-up {
+    animation: fadeInUp 1s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(34, 211, 238, 0.5);
+  }
+
+  .bg-circuit-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%2322d3ee' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* 3D page + card utilities */
+  .page-3d {
+    transform-style: preserve-3d;
+  }
+
+  .section-3d {
+    perspective: 1200px;
+    perspective-origin: center top;
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transform: translateY(40px) rotateX(12deg);
+    opacity: 0;
+    transition:
+      transform 800ms cubic-bezier(0.19, 1, 0.22, 1),
+      opacity 700ms ease-out,
+      box-shadow 400ms ease-out,
+      border-color 400ms ease-out;
+  }
+
+  .card-3d.in-view {
+    transform: translateY(0) rotateX(0deg);
+    opacity: 1;
+  }
+
+  .card-3d:hover {
+    transform: translateY(-10px) rotateX(6deg) rotateY(-6deg) scale(1.02);
+    box-shadow:
+      0 25px 60px rgba(15, 23, 42, 0.9),
+      0 0 40px rgba(34, 211, 238, 0.3);
+  }
+
+  .floating-soft {
+    animation: floatingSoft 14s ease-in-out infinite alternate;
+    transform-style: preserve-3d;
+  }
+
+  @keyframes floatingSoft {
+    0% {
+      transform: translate3d(0, 0, 0) rotateX(0deg) rotateY(0deg);
+    }
+    50% {
+      transform: translate3d(0, -6px, 10px) rotateX(2deg) rotateY(-2deg);
+    }
+    100% {
+      transform: translate3d(0, 4px, -6px) rotateX(-1deg) rotateY(1deg);
+    }
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #22d3ee, #3b82f6);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(to bottom, #06b6d4, #2563eb);
+}
